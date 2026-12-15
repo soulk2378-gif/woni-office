@@ -175,6 +175,16 @@
     }
     .todo-title { font-size: 15px; font-weight: 700; }
     .todo-meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .todo-meta.urgent {
+      display: inline-block;
+      color: #c92a3e;
+      background: #fdecee;
+      border: 1px solid #f7c5cc;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      margin-top: 6px;
+    }
 
     .routine-box {
       background: var(--card);
@@ -237,7 +247,7 @@
     const TODOS = [
       { id: "euna-dinner-1216", cat: "일정·알림", title: "은아 님과 저녁 약속", meta: "12/16(수) 저녁", done: false },
       { id: "donong-1217", cat: "일정·알림", title: "도농역 가기", meta: "12/17(목) 19:30까지", done: false },
-      { id: "moodlamp-jig-1216", cat: "일정·알림", title: "무드등 지그 다시 만들기", meta: "뒤쪽 반전 → 컬러 먼저 → 화이트 깔기", done: false },
+      { id: "moodlamp-jig-1216", cat: "일정·알림", title: "무드등 지그 다시 만들기", meta: "🚨 절대 필수: 뒤쪽 반전 → 컬러 먼저 → 화이트 깔기", urgent: true, done: false },
       { id: "video-edu-1214", cat: "일정·알림", title: "동영상 교육 이수 완료하기", meta: "12/11 이수 완료", done: true },
       { id: "parcel-1205", cat: "일정·알림", title: "택배출고 연락하기", meta: "12/9 완료 확인", done: true },
       { id: "writer-sun-check", cat: "블로그·리뷰", title: "작가님한테 일요일 업로드할 거도 되는지 물어보기", meta: "12/9 완료 확인", done: true },
@@ -318,7 +328,7 @@
                 <span class="cat-tag">${t.cat}</span>
                 <span class="todo-title">${t.title}</span>
               </div>
-              <div class="todo-meta">${t.meta}</div>
+              <div class="todo-meta ${t.urgent ? 'urgent' : ''}">${t.meta}</div>
             </div>
           </label>
         `;
